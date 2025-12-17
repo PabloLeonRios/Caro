@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Ticket to Magic — For Caro</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <main class="stage">
+
+    <!-- ====== TU TARJETA (INTRO) ====== -->
+    <section class="card" id="introCard" aria-label="Intro">
+      <header class="header">
+        <div class="brand">
+          <div class="badge">
+            <img class="ears" src="assets/img/ears.png" alt="Mickey ears" />
+            <span>PARK PASS</span>
+          </div>
+          <div class="title">
+            <div class="kicker">A Ticket to Magic</div>
+            <div class="sub">Created for Carolina</div>
+          </div>
+        </div>
+        <div class="stamp">VALID</div>
+      </header>
+
+      <div class="content">
+        <section class="voucher">
+          <div class="voucherBg" aria-hidden="true"></div>
+
+          <div class="voucherOverlay">
+            <div class="vRow">
+              <div class="vLabel">GUEST</div>
+              <div class="vValue big" id="guestName">CAROLINA (CARO)</div>
+            </div>
+
+            <div class="vGrid">
+              <div class="vItem">
+                <div class="vK">DATE</div>
+                <div class="vV" id="todayDate">—</div>
+              </div>
+              <div class="vItem">
+                <div class="vK">PARK</div>
+                <div class="vV">MAGIC DAY EXPERIENCE</div>
+              </div>
+              <div class="vItem">
+                <div class="vK">LANG</div>
+                <div class="vV">EN Audio / ES Subs</div>
+              </div>
+            </div>
+
+            <div class="messageBlock">
+              <div class="msgEn">“I know I can’t take you today… but I created this for you, my love.”</div>
+              <div class="msgEs">“Sé que hoy no te puedo llevar… pero creé esto para vos, mi amor.”</div>
+            </div>
+
+            <div class="ctaRow">
+              <button class="btn primary" id="btnStart">Start Experience</button>
+              <button class="btn ghost" id="btnToggleSubs">Subtítulos: ON</button>
+            </div>
+
+            <div class="hint">
+              Tip: para que suene la música, tocá “Start Experience” (Windows a veces bloquea autoplay).
+            </div>
+          </div>
+        </section>
+
+        <aside class="rightPanel">
+          <div class="rightCard">
+            <div class="rightImg" aria-hidden="true"></div>
+            <div class="rightText">
+              <div class="rtTitle">Tonight’s Show</div>
+              <div class="rtSub">Fireworks • Lights • Magic</div>
+            </div>
+          </div>
+
+          <div class="smallPrint">
+            This ticket is a promise.<br/>
+            One day, we’ll be there.
+          </div>
+        </aside>
+      </div>
+
+      <footer class="footer">
+        <div class="soft">Press Start to begin.</div>
+        <div class="soft">© A private love project</div>
+      </footer>
+    </section>
+
+    <!-- ====== FADE ====== -->
+    <section class="fadeScreen" id="fadeScreen" aria-hidden="true"></section>
+
+    <!-- ====== ENTRANCE (imagen entrada) ====== -->
+    <section class="screen entrance" id="entranceScreen" aria-hidden="true">
+      <div class="screenInner">
+        <div class="welcomeBox">
+          <div class="welcomeTitle">Welcome to the park, Caro</div>
+          <div class="welcomeSub">Bienvenida al parque</div>
+          <div class="screenActions">
+            <button class="btn primary" id="btnGoHP">Entrar a Harry Potter</button>
+          </div>
+          <div class="miniHint">(La música queda de fondo)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== HP: CARTA (letter.jpg) ====== -->
+    <section class="screen letter" id="hpLetterScreen" aria-hidden="true">
+      <div class="screenInner">
+        <div class="letterCard">
+          <div class="letterHeader">
+            <div class="lhTo">Para: Carolina</div>
+            <div class="lhFrom">Desde: Un mundo que cree en vos</div>
+          </div>
+
+          <div class="letterBody" id="letterText">
+Querida Carolina,
+
+Has sido invitada a un lugar donde la magia todavía cree.
+
+Esta noche, tu ticket se convierte en algo más que un recuerdo.
+
+Algunos viajes todavía no pueden empezar… pero pueden sentirse.
+
+Esto no es un reemplazo. Es una promesa.
+
+Siempre juntos.
+          </div>
+
+          <div class="letterActions">
+            <button class="btn primary" id="btnOpenLetter">Abrir la carta</button>
+            <button class="btn ghost" id="btnSkipLetter">Skip</button>
+          </div>
+
+          <div class="miniHint">(Subtítulos ES debajo — Audio EN)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== HP: HOGWARTS (hogwarts.jpg) ====== -->
+    <section class="screen hogwarts" id="hpWorldScreen" aria-hidden="true">
+      <div class="screenInner topLeftSubs">
+        <div class="hpSubs">
+          <div class="hpEn">Welcome… to your first spell.</div>
+          <div class="hpEs">Bienvenida… a tu primer hechizo.</div>
+        </div>
+      </div>
+
+      <!-- Overlay del hechizo -->
+      <div class="spellOverlay" id="spellOverlay" aria-hidden="true">
+        <div class="spellFlash" aria-hidden="true"></div>
+        <div class="spellCaption" id="spellCaption">
+          <div class="spellEn">Lumos.</div>
+          <div class="spellEs">Lumos.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== AUDIOS ====== -->
+    <audio id="audioIntro" preload="auto">
+      <source src="assets/audio/intro.mp3" type="audio/mpeg" />
+    </audio>
+
+    <audio id="audioAmbEntrance" preload="auto" loop>
+      <source src="assets/audio/amb_entrance.mp3" type="audio/mpeg" />
+    </audio>
+
+    <audio id="audioAmbHP" preload="auto" loop>
+      <source src="assets/audio/amb_hp.mp3" type="audio/mpeg" />
+    </audio>
+
+    <audio id="sfxPaper" preload="auto">
+      <source src="assets/audio/sfx_paper.mp3" type="audio/mpeg" />
+    </audio>
+
+    <audio id="sfxWhoosh" preload="auto">
+      <source src="assets/audio/sfx_whoosh.mp3" type="audio/mpeg" />
+    </audio>
+
+    <!-- NUEVO: SFX magia -->
+    <audio id="sfxMagic" preload="auto">
+      <source src="assets/audio/sfx_magic.mp3" type="audio/mpeg" />
+    </audio>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
